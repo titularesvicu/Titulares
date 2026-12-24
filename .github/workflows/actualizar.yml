@@ -1,0 +1,60 @@
+name: Actualizar titulares
+on:
+  schedule:
+    - cron: "37 13 * * *" # 8:37 a. m. en Colombia
+    - cron: "37 23 * * *" # 6:37 p. m. en Colombia
+  workflow_dispatch:
+  push:
+    branches: [main]
+  issues:
+    types: [opened]
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+  issues: write
+concurrency:
+  group: titulares
+jobs:
+  actualizar:
+    # Solo el dueño puede agregar fuentes, aunque el espacio sea público.
+    if: github.event_name != 'issues' || (github.event.issue.user.login == github.repository_owner && startsWith(github.event.issue.title, 'Fuente:'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    environment:
+      name: github-pages
+      url: ${{ steps.publicar.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Leer los medios
+        env:
+          TITULO: ${{ github.event.issue.title }}
+        run: |
+          export FUENTE_NUEVA="${TITULO#Fuente:}"
+          python3 actualizar.py
+      - name: Guardar los titulares
+        run: |
+          git config user.name "titulares"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add news.json estado.json fuentes.json
+          git diff --cached --quiet || git commit -m "Titulares actualizados"
+          git push
+      - name: Reunir la página
+        run: |
+          mkdir _sitio
+          cp index.html news.json estado.json fuentes.json manifest.webmanifest icono.png _sitio/
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: _sitio
+      - id: publicar
+        uses: actions/deploy-pages@v5
+      - name: Responder y cerrar la solicitud
+        if: github.event_name == 'issues'
+        env:
+          GH_TOKEN: ${{ github.token }}
+          NUMERO: ${{ github.event.issue.number }}
+        run: |
+          gh issue comment "$NUMERO" --body-file /tmp/respuesta.txt
+          gh issue close "$NUMERO"

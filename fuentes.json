@@ -1,0 +1,23 @@
+[
+{"nombre":"El Tiempo","url":"https://www.eltiempo.com/rss/colombia.xml"},
+{"nombre":"El Espectador","url":"https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml"},
+{"nombre":"La Silla Vacía","url":"https://www.lasillavacia.com/feed/"},
+{"nombre":"El Diario","url":"https://www.eldiario.com.co/feed/"},
+{"nombre":"Noticias Caracol","url":"https://www.noticiascaracol.com/"},
+{"nombre":"Cambio","url":"https://cambiocolombia.com/sitemap-news.xml"},
+{"nombre":"El Olfato","url":"https://www.elolfato.com/"},
+{"nombre":"Vorágine","url":"https://voragine.co/feed/"},
+{"nombre":"Cerosetenta","url":"https://cerosetenta.uniandes.edu.co/feed/"},
+{"nombre":"Mutante","url":"https://mutante.org/feed/"},
+{"nombre":"Cuestión Pública","url":"https://cuestionpublica.com/feed/"},
+{"nombre":"Baudó AP","url":"https://baudoap.com/feed/"},
+{"nombre":"Verdad Abierta","url":"https://verdadabierta.com/feed/"},
+{"nombre":"La Cola de la Rata","url":"https://www.lacoladerata.co/feed/"},
+{"nombre":"Rutas del Conflicto","url":"https://rutasdelconflicto.com/"},
+{"nombre":"FayerWayer","url":"https://www.fayerwayer.com/arc/outboundfeeds/rss/?outputType=xml"},
+{"nombre":"Hipertextual","url":"https://hipertextual.com/feed"},
+{"nombre":"Enter.co","url":"https://www.enter.co/feed/"},
+{"nombre":"Xataka","url":"https://www.xataka.com/feedburner.xml"},
+{"nombre":"Espinof","url":"https://www.espinof.com/feedburner.xml"},
+{"nombre":"Rolling Stone","url":"https://es.rollingstone.com/feed/"}
+]

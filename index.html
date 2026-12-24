@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>Titulares</title>
+<meta name="robots" content="noindex">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Titulares">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icono.png">
+<link rel="icon" href="icono.png">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700&family=Barlow:wght@500;600&display=swap">
+<style>
+:root{color-scheme:light dark}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:light-dark(#ffc933,#121212);color:light-dark(#151515,#fff);font:600 17px/1.3 Barlow,system-ui,sans-serif;overflow:hidden}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+#pista{height:100%;display:flex;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;scrollbar-width:none;overscroll-behavior-x:contain}
+#pista::-webkit-scrollbar{display:none}
+.hoja{contain:layout paint;flex:0 0 100%;height:100%;scroll-snap-align:start;scroll-snap-stop:always;display:flex;flex-direction:column;gap:18px;
+ padding:calc(env(safe-area-inset-top,0px) + 24px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 80px) max(22px,env(safe-area-inset-left,0px));
+ background:light-dark(var(--c),#121212);color:light-dark(#151515,var(--c));text-decoration:none;-webkit-tap-highlight-color:transparent;-webkit-touch-callout:default}
+.hoja:active{opacity:.82}
+.hoja:focus-visible{outline:4px solid currentColor;outline-offset:-10px}
+.medio{display:flex;justify-content:space-between;gap:12px;flex:none}
+.medio time{font-weight:500}
+.caja{flex:1;min-height:0;overflow:hidden}
+h2{margin:0;font:700 64px/1 "Barlow Condensed","Arial Narrow",sans-serif;letter-spacing:-.01em;text-wrap:pretty}
+.caja p{margin:16px 0 0;font-weight:500;font-size:17px;line-height:1.35;max-width:38em;text-wrap:pretty}
+#pie{position:fixed;inset:auto 0 0;display:flex;align-items:center;gap:14px;padding:0 max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 20px) max(22px,env(safe-area-inset-left,0px));pointer-events:none;font-size:15px;color:light-dark(#151515,#fff)}
+#barra{flex:1;height:4px;border-radius:2px;background:color-mix(in srgb,currentColor 22%,transparent);overflow:hidden}
+#barra i{display:block;height:100%;width:100%;background:currentColor;transform-origin:left;transform:scaleX(0);transition:transform .2s}
+#cuenta{font-variant-numeric:tabular-nums}
+#pie[hidden]{display:none}
+#cuenta{font-size:20px;min-width:1.6em;text-align:right}
+#pie button{display:none}
+#pie #luego,#pie #config{display:grid;place-items:center;pointer-events:auto;width:48px;height:48px;padding:0;border:2px solid currentColor;border-radius:50%;background:none;color:inherit;font:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;flex:none}
+#pie #luego[aria-pressed=true]{background:light-dark(#151515,#fff);border-color:light-dark(#151515,#fff);color:light-dark(#fff,#151515)}
+#luego[aria-pressed=true] path{fill:currentColor}
+#luego:focus-visible,#config:focus-visible,.fin .config:focus-visible,#fuentes :focus-visible{outline:3px solid currentColor;outline-offset:3px}
+.lista{flex:1;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;-webkit-overflow-scrolling:touch}
+.lista h2{font-size:52px;margin-bottom:10px}
+.lista ul{list-style:none;margin:0;padding:0}
+.lista li{display:flex;align-items:flex-start;gap:6px;border-top:2px solid color-mix(in srgb,currentColor 22%,transparent)}
+.lista a{flex:1;padding:14px 0;color:inherit;text-decoration:none;font-size:19px;line-height:1.22}
+.lista a span{display:block;font-size:15px;font-weight:500;margin-bottom:3px}
+.lista a.abierto{opacity:.6}
+.lista a:focus-visible{outline:3px solid currentColor;outline-offset:-3px}
+.lista .quitar{display:grid;place-items:center;flex:none;width:44px;min-height:44px;margin:6px -12px 0 0;padding:0;background:none;color:inherit}
+.acciones{display:flex;gap:12px;flex:none;align-items:center}
+.fin .config{display:grid;place-items:center;width:52px;padding:0;border:2px solid currentColor;background:none;color:inherit}
+#fuentes{position:fixed;inset:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;padding:0;background:light-dark(#fff,#121212);color:light-dark(#151515,#fff);overflow-y:auto;overscroll-behavior:contain}
+#fuentes>div{max-width:560px;margin:auto;padding:calc(env(safe-area-inset-top,0px) + 20px) max(22px,env(safe-area-inset-right,0px)) calc(env(safe-area-inset-bottom,0px) + 32px) max(22px,env(safe-area-inset-left,0px))}
+#fuentes header{display:flex;justify-content:space-between;align-items:center;gap:12px;margin-bottom:14px}
+#fuentes h2{font-size:52px}#fuentes h3{font:700 30px/1.05 "Barlow Condensed","Arial Narrow",sans-serif;margin:32px 0 6px}
+#fuentes p{margin:0 0 12px;font-weight:500;font-size:16px}
+#fuentes button{font:inherit;min-height:48px;padding:0 22px;border:0;border-radius:24px;background:light-dark(#151515,#fff);color:light-dark(#fff,#151515);cursor:pointer;flex:none}
+#fuentes ul{list-style:none;margin:0;padding:0}
+#fuentes li,#fuentes label{display:flex;align-items:center;gap:12px;min-height:52px}
+#fuentes li{border-top:1px solid color-mix(in srgb,currentColor 18%,transparent)}
+#fuentes label{flex:1;cursor:pointer;font-size:19px}#fuentes label i{width:18px;height:18px;border-radius:5px;flex:none}#fuentes label span{flex:1}
+#fuentes input[type=checkbox]{appearance:none;width:52px;height:32px;margin:0;border-radius:16px;border:2px solid currentColor;position:relative;flex:none;cursor:pointer}
+#fuentes input[type=checkbox]::before{content:"";position:absolute;left:4px;top:4px;width:20px;height:20px;border-radius:50%;background:currentColor;transition:transform .15s}
+#fuentes input[type=checkbox]:checked{background:light-dark(#151515,#fff)}#fuentes input[type=checkbox]:checked::before{transform:translateX(20px);background:light-dark(#fff,#151515)}
+#fuentes form{display:flex;gap:10px}#enlace{flex:1;font:500 17px Barlow,system-ui,sans-serif;height:48px;padding:0 14px;border:2px solid currentColor;border-radius:12px;background:none;color:inherit}
+#aviso{min-height:1.3em;margin:8px 0 4px!important}
+#fuentes small{display:block;font-size:14px;font-weight:500;opacity:.75}
+#cuando{margin-top:28px!important}
+.fin{padding-bottom:calc(env(safe-area-inset-bottom,0px) + 24px)}
+@media (hover:hover) and (pointer:fine){#antes,#despues{display:grid!important;place-items:center;pointer-events:auto;width:44px;height:44px;border:0;border-radius:50%;background:light-dark(#151515,#fff);color:light-dark(#fff,#151515);cursor:pointer}#antes:focus-visible,#despues:focus-visible{outline:3px solid currentColor;outline-offset:3px}}
+.fin button{align-self:flex-start;font:inherit;min-height:52px;padding:0 24px;border:0;border-radius:26px;background:light-dark(#151515,#fff);color:light-dark(#fff,#151515);cursor:pointer}
+</style>
+</head>
+<body>
+<main id="pista" tabindex="0" aria-label="Titulares, desliza a la izquierda para ver el siguiente"></main>
+<div id="pie">
+ <button id="antes" aria-label="Titular anterior"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12.5 4 6.5 10l6 6"/></svg></button>
+ <button id="luego" aria-pressed="false" aria-label="Leer luego"><svg width="18" height="20" viewBox="0 0 18 20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M3 2h12v16l-6-4.5L3 18z"/></svg></button>
+ <button id="config" aria-label="Configurar fuentes"><svg width="22" height="22" viewBox="0 0 22 22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M2 6h9M17 6h3M2 16h3M11 16h9"/><circle cx="14" cy="6" r="2.8"/><circle cx="8" cy="16" r="2.8"/></svg></button>
+ <div id="barra"><i></i></div><span id="cuenta" role="status"></span>
+ <button id="despues" aria-label="Titular siguiente"><svg width="20" height="20" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="m7.5 4 6 6-6 6"/></svg></button>
+</div>
+<dialog id="fuentes" aria-labelledby="tfuentes"><div>
+ <header><h2 id="tfuentes">Fuentes</h2><button id="listo">Listo</button></header>
+ <p>Apaga las que no te interesan. Puedes volver a encenderlas cuando quieras.</p>
+ <ul id="activas"></ul>
+ <h3>Agregar una fuente</h3>
+ <p>Pega el enlace de un medio o de un canal de YouTube. Se abre GitHub: confirma allí y en unos minutos aparece en la lista.</p>
+ <form id="nueva" novalidate><input id="enlace" type="url" inputmode="url" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="https://" aria-label="Enlace de la fuente"><button>Agregar</button></form>
+ <p id="aviso" role="status"></p>
+ <p id="cuando"></p>
+</div></dialog>
+<script>
+{
+// Un color por medio. Para sumar un medio: su nombre y su color aquí, y sus titulares en news.json
+const COLOR={"El Tiempo":"#ffc933","El Espectador":"#ff8f5a","La Silla Vacía":"#86cdf5","El Diario":"#f5b0d3","Vorágine":"#b9a5ff","Cerosetenta":"#ffa23e","Mutante":"#6fdcc4","Cuestión Pública":"#ff93a8","Baudó AP":"#7fc96b","Verdad Abierta":"#e6dccb","La Cola de la Rata":"#c4cbd3","El Olfato":"#d9e04a","Rutas del Conflicto":"#d9a679","Noticias Caracol":"#9db8ff","Cambio":"#f0f0ec","FayerWayer":"#5fd8f0","Hipertextual":"#a8e66b","Espinof":"#ff9fe0","Rolling Stone":"#ffb18a"},OTROS=["#c9b6ff","#ffa94d","#9fe3dc","#f7a8a8","#b8d98a","#a9c9ff","#f2c78f","#e3b7f0"];
+const $=i=>document.getElementById(i),pista=$('pista'),lleno=document.querySelector('#barra i');
+const el=(n,c,t)=>{const e=document.createElement(n);if(c)e.className=c;if(t)e.textContent=t;return e};
+const hora=a=>{const solo=/^\d{4}-\d\d-\d\d$/.test(a),d=new Date(solo?a+'T12:00':a);if(isNaN(d))return'';if(solo)return d.toDateString()===new Date().toDateString()?'hoy':d.toLocaleDateString('es-CO',{day:'numeric',month:'short'});const h=d.toLocaleTimeString('es-CO',{hour:'numeric',minute:'2-digit'});return d.toDateString()===new Date().toDateString()?h:d.toLocaleDateString('es-CO',{day:'numeric',month:'short'})+', '+h};
+let total=0;
+// Los medios se turnan: el más reciente de cada uno, luego el siguiente de cada uno.
+const turnos=l=>{const m=new Map();for(const n of [...l].sort((a,b)=>Date.parse(b.at)-Date.parse(a.at))){if(!m.has(n.s))m.set(n.s,[]);m.get(n.s).push(n)}const g=[...m.values()],o=[];for(let i=0;g.some(x=>x[i]);i++)for(const x of g)if(x[i])o.push(x[i]);return o};
+// La letra crece hasta que el titular llena la pantalla.
+const ajustar=()=>{for(const c of document.querySelectorAll('.caja')){const h=c.firstChild,p=h.nextSibling,resto=p?p.offsetHeight+16:0;let a=26,b=150;while(b-a>1){const m=(a+b)>>1;h.style.fontSize=m+'px';h.scrollWidth<=c.clientWidth&&h.offsetHeight+resto<=c.clientHeight?a=m:b=m}h.style.fontSize=a+'px'}};
+const cual=()=>Math.round(pista.scrollLeft/pista.clientWidth);
+// Abajo: cuántos titulares faltan, contando el que está en pantalla, y si está guardado para luego.
+const marcar=()=>{
+  const i=Math.max(0,cual()),n=enPista[i];$('pie').hidden=!n;if(!n)return;
+  $('cuenta').textContent=total-i;$('cuenta').setAttribute('aria-label','Faltan '+(total-i));lleno.style.transform='scaleX('+(i+1)/total+')';
+  const si=luego.some(x=>x.u===n.u);$('luego').setAttribute('aria-pressed',si);
+};
+const ir=i=>pista.scrollTo({left:i*pista.clientWidth,behavior:matchMedia('(prefers-reduced-motion:reduce)').matches?'auto':'smooth'});
+const hoja=(tag,color,titulo)=>{const h=el(tag,'hoja'),c=el('div','caja');h.style.setProperty('--c',color);c.append(el('h2','',titulo));h.append(c);return h};
+// Solo noticias del día, en hora de Colombia, y solo las que no se han visto.
+const diaDe=a=>/^\d{4}-\d\d-\d\d$/.test(a)?a:isNaN(Date.parse(a))?'':new Date(a).toLocaleDateString('en-CA',{timeZone:'America/Bogota'});
+const hoy=()=>diaDe(new Date().toISOString()),clave=u=>{let h=5381;for(const c of u)h=(h*33^c.codePointAt(0))>>>0;return h.toString(36)};
+// Edición de una nota: lo que sale desde las 6:30 p. m. pasa a la del día siguiente. "e" la fija a mano.
+const edicion=n=>n.e||(/^\d{4}-\d\d-\d\d$/.test(n.at)?n.at:isNaN(Date.parse(n.at))?'':diaDe(new Date(Date.parse(n.at)+198e5).toISOString()));
+let luego=[];
+const color=s=>COLOR[s]||OTROS[parseInt(clave(s),36)%OTROS.length];
+let noticias=[],enPista=[],dia=hoy(),vistos=new Set(),movido=false;
+const leer=d=>new Set(d&&d.dia===hoy()&&Array.isArray(d.ids)?d.ids:[]);
+try{vistos=leer(JSON.parse(localStorage.getItem('vistos')))}catch{}
+const guardar=()=>{
+  const d={dia:hoy(),ids:[...vistos].slice(-600)};
+  try{localStorage.setItem('vistos',JSON.stringify(d))}catch{}
+};
+// Fuentes apagadas, guardadas en el teléfono.
+let ocultas=[],fuentes=[],estado={};
+try{const d=JSON.parse(localStorage.getItem('ocultas'));if(Array.isArray(d))ocultas=d.filter(x=>typeof x==='string')}catch{}
+// Para leer luego: queda hasta que se quite, aunque cambie el día.
+const buenos=d=>Array.isArray(d?.items)?d.items.filter(n=>n&&typeof n.t==='string'&&/^https:\/\//.test(n.u)):[];
+try{const d=JSON.parse(localStorage.getItem('luego'));luego=buenos(d)}catch{}
+const guardarLuego=()=>{try{localStorage.setItem('luego',JSON.stringify({items:luego.slice(-200)}))}catch{}};
+const aplicar=(l,c)=>{const r=l.filter(n=>n.u!==c.u);if(c.n){const k=l.findIndex(n=>n.u===c.u);k<0?r.push(c.n):r.splice(k,0,c.n)}return r};
+const cambiar=c=>{luego=aplicar(luego,c);guardarLuego();cerrar();marcar()};
+const ver=l=>{const n=vistos.size;for(const x of l)vistos.add(clave(x.u));if(vistos.size!==n)guardar()};
+const boton=(f,id,t,fn)=>{const b=el('button','',t);b.id=id;b.onclick=fn;f.append(b)};
+const fecha=d=>new Date(d+'T12:00').toLocaleDateString('es-CO',{day:'numeric',month:'long'});
+// La última pantalla: lo guardado para luego, o el aviso de que no queda nada.
+let huboHoy=[],huboAlgo=false,apagado=false;
+const cerrar=()=>{
+  const vieja=pista.querySelector('.fin'),alto=vieja?.querySelector('.lista')?.scrollTop||0,aviso=apagado?'Las fuentes con noticias de hoy están apagadas':!huboHoy.length?'Aún no hay titulares de hoy':huboAlgo?'Eso es todo por hoy':'Ya viste todo lo de hoy',f=hoja('section','#ffc933',aviso);f.classList.add('fin');
+  if(luego.length){
+    const c=el('div','lista'),u=el('ul'),m=el('div','medio');m.append(el('span','',aviso));c.append(el('h2','','Para leer luego'),u);
+    for(const n of luego){
+      const li=el('li'),a=el('a',n.v?'abierto':''),q=el('button','quitar');a.href=n.u;a.target='_blank';a.rel='noopener';
+      a.append(el('span','',[n.s,n.at&&hora(n.at),n.v&&'abierto'].filter(Boolean).join(' · ')),n.t);a.onclick=()=>{if(!n.v)setTimeout(()=>cambiar({u:n.u,n:{...n,v:1}}),0)};
+      q.setAttribute('aria-label','Quitar de la lista: '+n.t);q.innerHTML='<svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="m4 4 10 10M14 4 4 14"/></svg>';q.onclick=()=>cambiar({u:n.u});
+      li.append(a,q);u.append(li);
+    }
+    f.replaceChildren(m,c);
+  }
+  const z=el('div','acciones');
+  if(huboHoy.length)boton(z,'volver','Ver otra vez',()=>{for(const n of huboHoy)vistos.delete(clave(n.u));guardar();pintar()});
+  else{const antes=noticias.map(edicion).filter(d=>d&&d<hoy()).sort().pop();if(antes&&!apagado)boton(z,'anteriores','Ver los del '+fecha(antes),()=>{dia=antes;for(const n of noticias)if(edicion(n)===antes)vistos.delete(clave(n.u));pintar()})}
+  const g=el('button','config');g.setAttribute('aria-label','Configurar fuentes');g.innerHTML=$('config').innerHTML;g.onclick=abrirFuentes;z.append(g);f.append(z);
+  vieja?vieja.replaceWith(f):pista.append(f);const c=f.querySelector('.lista');if(c)c.scrollTop=alto;else ajustar();
+};
+const pintar=()=>{
+  const deHoy=noticias.filter(n=>edicion(n)===dia),delDia=deHoy.filter(n=>!ocultas.includes(n.s)),l=enPista=turnos(delDia).filter(n=>!vistos.has(clave(n.u)));
+  pista.replaceChildren();total=l.length;
+  for(const n of l){
+    const a=hoja('a',color(n.s),n.t),m=el('div','medio');
+    if(n.d)a.firstChild.append(el('p','',n.d));
+    if(/^https:\/\//.test(n.u))a.href=n.u;a.target='_blank';a.rel='noopener';a.draggable=false;a.onclick=()=>ver([n]);
+    m.append(el('span','',n.s),el('time','',hora(n.at)));a.prepend(m);pista.append(a);
+  }
+  apagado=deHoy.length>0&&!delDia.length;huboHoy=delDia;huboAlgo=total>0;cerrar();
+  pista.scrollLeft=0;donde=0;movido=false;ajustar();marcar();
+};
+let donde=0,ancho=0;
+const pedir=f=>fetch(f+'?'+Math.floor(Date.now()/6e4),{cache:'no-store'}).then(r=>r.ok?r.json():null).catch(()=>null);
+const traer=()=>Promise.all(['news.json','fuentes.json','estado.json'].map(pedir)).then(([l,f,e])=>{if(Array.isArray(l))noticias=l;if(Array.isArray(f))fuentes=f.map(x=>x.nombre).filter(x=>typeof x==='string');if(e&&typeof e==='object')estado=e});
+traer().then(pintar).then(()=>document.fonts?.ready).then(ajustar);
+pista.addEventListener('scroll',marcar,{passive:true});
+// Un titular cuenta como visto cuando pasas al siguiente o lo abres.
+let espera;pista.addEventListener('scroll',()=>{movido=true;clearTimeout(espera);espera=setTimeout(()=>{donde=cual();ver(enPista.slice(0,donde))},250)},{passive:true});
+// Al salir se guarda lo visto; al volver, lo ya pasado desaparece y sigues en el titular donde ibas.
+const anotar=()=>{clearTimeout(espera);donde=cual();ver(enPista.slice(0,donde))};
+const descartar=()=>{const i=Math.min(cual(),enPista.length);if(!i)return;for(let k=0;k<i;k++)pista.firstElementChild.remove();enPista=enPista.slice(i);total=enPista.length;pista.scrollLeft=0;donde=0;marcar()};
+let salida=0;addEventListener('pagehide',anotar);
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){anotar();salida=Date.now();return}
+  if(!salida)return;
+  if(Date.now()-salida<6e5){descartar();return}
+  dia=hoy();try{vistos=leer(JSON.parse(localStorage.getItem('vistos')))}catch{}traer().then(pintar);
+});
+// Configuración
+let alAbrir='';
+const pintarFuentes=()=>{
+  const todas=[...new Set([...fuentes,...noticias.map(n=>n.s)])].sort((a,b)=>a.localeCompare(b,'es'));
+  $('activas').replaceChildren(...todas.map((s,i)=>{
+    const li=el('li'),l=el('label'),c=el('i'),x=el('input'),t=el('span','',s);x.type='checkbox';x.id='fuente-'+i;x.setAttribute('role','switch');x.checked=!ocultas.includes(s);c.style.background=color(s);
+    if(estado.fuentes?.[s]?.error)t.append(el('small','','No se pudo leer la última vez'));
+    x.onchange=()=>{ocultas=x.checked?ocultas.filter(o=>o!==s):[...new Set([...ocultas,s])];try{localStorage.setItem('ocultas',JSON.stringify(ocultas))}catch{}};
+    l.append(c,t,x);li.append(l);return li}));
+  $('cuando').textContent=estado.actualizado?'Última actualización: '+hora(estado.actualizado):'';
+};
+const abrirFuentes=()=>{anotar();alAbrir=JSON.stringify(ocultas);$('aviso').textContent='';pintarFuentes();$('fuentes').showModal();$('fuentes').scrollTop=0};
+$('config').onclick=abrirFuentes;$('listo').onclick=()=>$('fuentes').close();
+$('fuentes').addEventListener('close',()=>{if(JSON.stringify(ocultas)!==alAbrir)pintar()});
+$('nueva').onsubmit=e=>{
+  e.preventDefault();let v=$('enlace').value.trim(),u=null;
+  if(/^@[\w.-]+$/.test(v))v='https://www.youtube.com/'+v;
+  try{u=new URL(/^[a-z]+:\/\//i.test(v)?v.replace(/^http:/i,'https:'):'https://'+v)}catch{}
+  if(!u||u.protocol!=='https:'||!/^[^\s.]+(\.[^\s.]+)+$/.test(u.hostname)){$('aviso').textContent='Eso no parece un enlace. Ejemplo: https://voragine.co';return}
+  // El dueño del espacio confirma en GitHub; allí un programa revisa la fuente y la agrega.
+  const due=location.hostname.endsWith('.github.io')?location.hostname.split('.')[0]:'Titularesvicu',rep=location.hostname.endsWith('.github.io')&&location.pathname.split('/')[1]||'titulares';
+  const a=el('a');a.href='https://github.com/'+due+'/'+rep+'/issues/new?title='+encodeURIComponent('Fuente: '+u.href)+'&body='+encodeURIComponent('Toca el botón verde para agregar esta fuente.');a.target='_blank';a.rel='noopener';a.click();
+  $('enlace').value='';$('aviso').textContent='Confirma en GitHub para agregarla.';
+};
+$('luego').onclick=()=>{const n=enPista[cual()];if(!n)return;cambiar(luego.some(x=>x.u===n.u)?{u:n.u}:{u:n.u,n:{s:n.s,t:n.t,at:n.at,u:n.u}})};
+$('antes').onclick=()=>ir(Math.max(0,cual()-1));$('despues').onclick=()=>ir(cual()+1);
+addEventListener('keydown',e=>{if($('fuentes').open)return;if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();ir(Math.max(0,cual()+(e.key==='ArrowRight'?1:-1)))}});
+const tamano=new ResizeObserver(()=>{ajustar();if(ancho&&ancho!==pista.clientWidth)pista.scrollLeft=donde*pista.clientWidth;ancho=pista.clientWidth;marcar()});tamano.observe(pista);
+}
+</script>
+</body>
+</html>
