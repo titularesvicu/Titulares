@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T16:17:39Z",
+ "actualizado": "2026-12-24T16:19:05Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
@@ -7,7 +7,7 @@
   },
   "El Espectador": {
    "n": 20,
-   "ultima": "2026-12-24T16:06:49Z"
+   "ultima": "2026-12-24T16:00:16Z"
   },
   "La Silla Vacía": {
    "n": 10,
@@ -17,14 +17,16 @@
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "error": "no encontré un canal de noticias en esa página"
+   "n": 9,
+   "ultima": "2026-12-24T15:33:34Z"
   },
   "Cambio": {
    "n": 9,
    "ultima": "2026-12-24T15:39:53Z"
   },
   "El Olfato": {
-   "error": "no encontré un canal de noticias en esa página"
+   "n": 10,
+   "ultima": "2026-12-24T15:54:21Z"
   },
   "Vorágine": {
    "n": 0,
