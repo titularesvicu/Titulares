@@ -210,7 +210,7 @@ def main():
         for f, tarea in [(f, ex.submit(leer, f)) for f in fuentes]:
             s = f['nombre']
             try:
-                todas, _ = tarea.result()
+                todas, canal = tarea.result()
             except Exception as e:
                 estado[s] = {'error': str(e)[:160] or type(e).__name__}
                 print('FALLA', s, '-', estado[s]['error'])
@@ -229,7 +229,7 @@ def main():
                     r['d'] = d
                 notas[n['u']] = r
             ultima = max((n['at'] for n in todas), default=None)
-            estado[s] = {'n': k, 'ultima': ultima.strftime('%Y-%m-%dT%H:%M:%SZ') if ultima else None}
+            estado[s] = {'n': k, 'canal': canal, 'ultima': ultima.strftime('%Y-%m-%dT%H:%M:%SZ') if ultima else None}
             print('ok   ', s, '-', k, 'de esta edición; la más reciente:', estado[s]['ultima'])
     lista = sorted(notas.values(), key=lambda n: n['at'], reverse=True)
     if all('error' in e for e in estado.values()):

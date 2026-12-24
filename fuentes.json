@@ -19,5 +19,7 @@
 {"nombre":"Enter.co","url":"https://www.enter.co/feed/"},
 {"nombre":"Xataka","url":"https://www.xataka.com/feedburner.xml"},
 {"nombre":"Espinof","url":"https://www.espinof.com/feedburner.xml"},
-{"nombre":"Rolling Stone","url":"https://es.rollingstone.com/feed/"}
+{"nombre":"Rolling Stone","url":"https://es.rollingstone.com/feed/"},
+{"nombre":"DW Español","url":"https://www.youtube.com/@dwespanol","feed":"https://www.youtube.com/feeds/videos.xml?channel_id=UCT4Jg8h03dD0iN3Pb5L0PMA"},
+{"nombre":"Caracol Radio","url":"https://www.youtube.com/@CaracolRadio"}
 ]
