@@ -1,6 +1,6 @@
 """Lee las fuentes de fuentes.json y escribe news.json (titulares) y estado.json (qué se pudo leer).
 Solo usa la biblioteca estándar de Python. No redacta nada: guarda lo que publica cada medio."""
-import concurrent.futures as cf, datetime as D, email.utils, gzip, html, json, os, re, sys, urllib.parse as up, urllib.request as ur
+import concurrent.futures as cf, datetime as D, email.utils, gzip, html, http.client, json, os, re, sys, time, urllib.parse as up, urllib.request as ur
 import xml.etree.ElementTree as ET
 
 Z = D.timezone.utc
@@ -12,6 +12,13 @@ OMITIR = re.compile(r'/(clasificados|edictos|contenido-especial|contenido-patroc
 AGENTE = 'Mozilla/5.0 (compatible; TitularesPersonal/1.0; lector RSS personal)'
 
 def bajar(url):
+    try:
+        return bajar_una(url)
+    except (http.client.HTTPException, ConnectionError, TimeoutError):
+        time.sleep(3)
+        return bajar_una(url)
+
+def bajar_una(url):
     if not url.startswith('https://'):
         raise ValueError('el enlace debe empezar por https://')
     p = ur.Request(url, headers={'User-Agent': AGENTE, 'Accept': 'application/rss+xml, application/atom+xml, application/xml, text/html;q=0.8, */*;q=0.5', 'Accept-Encoding': 'gzip', 'Accept-Language': 'es-CO,es;q=0.9'})
@@ -78,6 +85,39 @@ def leer_xml(b):
             notas.append({'t': t, 'at': f, 'u': u, 'd': limpio(c.get('description') or c.get('summary'))})
     return notas
 
+def dato(texto, *claves):
+    for m in re.finditer(r'<meta\b[^>]*>', texto, re.I):
+        k = re.search(r'(?:property|name|itemprop)=["\']([^"\']+)', m[0], re.I)
+        v = re.search(r'content=(?:"([^"]*)"|\'([^\']*)\')', m[0], re.I)
+        if k and v and k[1].lower() in claves:
+            return html.unescape(v[1] or v[2] or '').strip()
+    return ''
+
+def leer_articulo(u):
+    t = bajar(u)[0].decode('utf-8', 'replace')
+    j = re.search(r'"datePublished"\s*:\s*"([^"]+)"', t)
+    f = fecha(dato(t, 'article:published_time', 'datepublished') or (j[1] if j else ''))
+    titulo = re.sub(r'\s+[|]\s+[^|]+$', '', limpio(dato(t, 'og:title')))
+    return {'t': titulo, 'at': f, 'u': u, 'd': limpio(dato(t, 'og:description', 'description'))} if f and titulo else None
+
+def leer_portada(texto, base):
+    """Para medios sin canal de noticias: abre los artículos enlazados en la portada y toma su titular y su hora."""
+    sitio, enlaces = up.urlparse(base).netloc.removeprefix('www.'), []
+    for h in re.findall(r'<a\b[^>]*?href=["\']([^"\'#?]+)', texto, re.I):
+        u = up.urljoin(base, html.unescape(h.strip())).replace('http://', 'https://', 1)
+        p = up.urlparse(u)
+        if p.netloc.removeprefix('www.') == sitio and p.path.rstrip('/').rsplit('/', 1)[-1].count('-') >= 4 and not re.search(r'\s', u):
+            enlaces.append(u)
+    notas = []
+    with cf.ThreadPoolExecutor(4) as ex:
+        for t in [ex.submit(leer_articulo, u) for u in list(dict.fromkeys(enlaces))[:30]]:
+            try:
+                if t.result():
+                    notas.append(t.result())
+            except Exception:
+                pass
+    return notas
+
 def leer(f):
     """Lee una fuente. Si el enlace es una página, busca en ella su canal de noticias."""
     b, final = bajar(f.get('feed') or f['url'])
@@ -104,6 +144,10 @@ def leer(f):
             continue
         if notas:
             return notas, u
+    if 'youtube.com' not in up.urlparse(final).netloc:
+        notas = leer_portada(texto, final)
+        if notas:
+            return notas, f['url']
     raise ValueError('no encontré un canal de noticias en esa página')
 
 def agregar(fuentes, enlace):
