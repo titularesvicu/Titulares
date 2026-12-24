@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-24T16:52:53Z",
+ "actualizado": "2026-12-24T16:56:11Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2026-12-24T16:44:55Z"
+   "ultima": "2026-12-24T16:20:17Z"
   },
   "El Espectador": {
    "n": 20,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2026-12-24T15:21:38Z"
+   "ultima": "2026-12-24T16:38:12Z"
   },
   "La Silla Vacía": {
    "n": 10,
@@ -17,7 +17,7 @@
    "ultima": "2026-12-24T05:02:00Z"
   },
   "El Diario": {
-   "error": "no encontré un canal de noticias en esa página"
+   "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
    "n": 9,
@@ -35,7 +35,9 @@
    "ultima": "2026-12-24T15:54:21Z"
   },
   "Vorágine": {
-   "error": "HTTP Error 415: Unsupported Media Type"
+   "n": 0,
+   "canal": "https://voragine.co/feed/",
+   "ultima": "2026-12-21T21:05:35Z"
   },
   "Cerosetenta": {
    "n": 0,
@@ -98,14 +100,12 @@
    "ultima": "2026-12-24T16:00:32Z"
   },
   "Rolling Stone": {
-   "n": 0,
-   "canal": "https://es.rollingstone.com/feed/",
-   "ultima": "2026-12-23T21:46:23Z"
+   "error": "HTTP Error 429: Too Many Requests"
   },
   "DW Español": {
-   "n": 9,
-   "canal": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2026-12-24T13:55:38Z"
+   "n": 4,
+   "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
+   "ultima": "2026-12-24T16:38:36Z"
   }
  }
 }
