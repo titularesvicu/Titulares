@@ -1,16 +1,19 @@
 {
- "actualizado": "2026-12-24T16:30:15Z",
+ "actualizado": "2026-12-24T16:36:09Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
+   "canal": "https://www.eltiempo.com/rss/colombia.xml",
    "ultima": "2026-12-24T16:20:17Z"
   },
   "El Espectador": {
    "n": 20,
-   "ultima": "2026-12-24T16:27:02Z"
+   "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
+   "ultima": "2026-12-24T16:00:16Z"
   },
   "La Silla Vacía": {
    "n": 10,
+   "canal": "https://www.lasillavacia.com/feed/",
    "ultima": "2026-12-24T05:02:00Z"
   },
   "El Diario": {
@@ -18,71 +21,96 @@
   },
   "Noticias Caracol": {
    "n": 9,
+   "canal": "https://www.noticiascaracol.com/",
    "ultima": "2026-12-24T15:33:34Z"
   },
   "Cambio": {
    "n": 9,
+   "canal": "https://cambiocolombia.com/sitemap-news.xml",
    "ultima": "2026-12-24T15:39:53Z"
   },
   "El Olfato": {
-   "n": 10,
+   "n": 9,
+   "canal": "https://www.elolfato.com/",
    "ultima": "2026-12-24T15:54:21Z"
   },
   "Vorágine": {
    "n": 0,
+   "canal": "https://voragine.co/feed/",
    "ultima": "2026-12-21T21:05:35Z"
   },
   "Cerosetenta": {
    "n": 0,
+   "canal": "https://cerosetenta.uniandes.edu.co/feed/",
    "ultima": "2026-12-23T17:27:00Z"
   },
   "Mutante": {
    "n": 0,
+   "canal": "https://mutante.org/feed/",
    "ultima": "2026-12-19T00:01:37Z"
   },
   "Cuestión Pública": {
    "n": 0,
+   "canal": "https://cuestionpublica.com/feed/",
    "ultima": "2026-12-18T21:35:55Z"
   },
   "Baudó AP": {
    "n": 0,
+   "canal": "https://baudoap.com/feed/",
    "ultima": "2026-12-21T14:40:55Z"
   },
   "Verdad Abierta": {
    "n": 0,
+   "canal": "https://verdadabierta.com/feed/",
    "ultima": "2026-12-21T17:07:09Z"
   },
   "La Cola de la Rata": {
    "n": 0,
+   "canal": "https://www.lacoladerata.co/feed/",
    "ultima": "2026-12-19T19:28:36Z"
   },
   "Rutas del Conflicto": {
    "n": 0,
+   "canal": "https://rutasdelconflicto.com/rss.xml",
    "ultima": "2026-12-16T17:46:23Z"
   },
   "FayerWayer": {
    "n": 0,
+   "canal": "https://www.fayerwayer.com/arc/outboundfeeds/rss/?outputType=xml",
    "ultima": "2026-12-23T14:43:44Z"
   },
   "Hipertextual": {
    "n": 2,
+   "canal": "https://hipertextual.com/feed",
    "ultima": "2026-12-24T11:00:00Z"
   },
   "Enter.co": {
    "n": 9,
+   "canal": "https://www.enter.co/feed/",
    "ultima": "2026-12-24T13:05:15Z"
   },
   "Xataka": {
    "n": 16,
+   "canal": "https://www.xataka.com/feedburner.xml",
    "ultima": "2026-12-24T16:00:31Z"
   },
   "Espinof": {
    "n": 9,
+   "canal": "https://www.espinof.com/feedburner.xml",
    "ultima": "2026-12-24T16:00:32Z"
   },
   "Rolling Stone": {
    "n": 0,
+   "canal": "https://es.rollingstone.com/feed/",
    "ultima": "2026-12-23T21:46:23Z"
+  },
+  "DW Español": {
+   "n": 9,
+   "canal": "https://www.youtube.com/feeds/videos.xml?channel_id=UCT4Jg8h03dD0iN3Pb5L0PMA",
+   "ultima": "2026-12-24T13:55:38Z"
+  },
+  "Caracol Radio": {
+   "error": "HTTP Error 404: Not Found"
   }
  }
 }
