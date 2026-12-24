@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-24T16:56:11Z",
+ "actualizado": "2026-12-24T16:58:14Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
@@ -100,7 +100,9 @@
    "ultima": "2026-12-24T16:00:32Z"
   },
   "Rolling Stone": {
-   "error": "HTTP Error 429: Too Many Requests"
+   "n": 1,
+   "canal": "https://es.rollingstone.com/feed/",
+   "ultima": "2026-12-24T16:54:21Z"
   },
   "DW Español": {
    "n": 4,
