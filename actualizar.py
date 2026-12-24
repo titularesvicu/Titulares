@@ -198,12 +198,13 @@ def main():
         print(mensaje)
         with open('/tmp/respuesta.txt', 'w', encoding='utf-8') as a:
             a.write(mensaje)
-    nombres = {f['nombre'] for f in fuentes}
+    # "solo" (opcional en fuentes.json): únicamente entran los enlaces que contengan ese texto, por ejemplo /shorts/.
+    solo = {f['nombre']: f.get('solo', '') for f in fuentes}
     # Lo que ya estaba y sigue siendo de esta edición se conserva, aunque el canal del medio ya no lo traiga.
     notas = {}
     for n in abrir('news.json', []):
         f = fecha(n.get('at'))
-        if f and f >= CORTE and n.get('s') in nombres:
+        if f and f >= CORTE and n.get('s') in solo and solo[n['s']] in n['u']:
             notas[n['u']] = n
     estado = {}
     with cf.ThreadPoolExecutor(8) as ex:
@@ -217,7 +218,7 @@ def main():
                 continue
             k = 0
             for n in todas:
-                if not CORTE <= n['at'] <= AHORA + D.timedelta(minutes=30) or OMITIR.search(n['u']):
+                if not CORTE <= n['at'] <= AHORA + D.timedelta(minutes=30) or OMITIR.search(n['u']) or solo[s] not in n['u']:
                     continue
                 k += 1
                 if n['u'] in notas:
