@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-24T16:58:14Z",
+ "actualizado": "2026-12-25T00:03:49Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2026-12-24T16:20:17Z"
+   "ultima": "2026-12-24T23:17:35Z"
   },
   "El Espectador": {
    "n": 20,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2026-12-24T16:38:12Z"
+   "ultima": "2026-12-25T00:02:00Z"
   },
   "La Silla Vacía": {
    "n": 10,
@@ -20,19 +20,19 @@
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "n": 9,
+   "n": 14,
    "canal": "https://www.noticiascaracol.com/",
-   "ultima": "2026-12-24T15:33:34Z"
+   "ultima": "2026-12-24T23:13:47Z"
   },
   "Cambio": {
-   "n": 9,
+   "n": 17,
    "canal": "https://cambiocolombia.com/sitemap-news.xml",
-   "ultima": "2026-12-24T15:39:53Z"
+   "ultima": "2026-12-24T18:30:39Z"
   },
   "El Olfato": {
-   "n": 9,
+   "n": 13,
    "canal": "https://www.elolfato.com/",
-   "ultima": "2026-12-24T15:54:21Z"
+   "ultima": "2026-12-24T19:46:56Z"
   },
   "Vorágine": {
    "n": 0,
@@ -85,29 +85,29 @@
    "ultima": "2026-12-24T11:00:00Z"
   },
   "Enter.co": {
-   "n": 9,
+   "n": 12,
    "canal": "https://www.enter.co/feed/",
-   "ultima": "2026-12-24T13:05:15Z"
+   "ultima": "2026-12-24T19:22:07Z"
   },
   "Xataka": {
-   "n": 17,
+   "n": 21,
    "canal": "https://www.xataka.com/feedburner.xml",
-   "ultima": "2026-12-24T16:44:00Z"
+   "ultima": "2026-12-24T19:00:27Z"
   },
   "Espinof": {
-   "n": 9,
+   "n": 11,
    "canal": "https://www.espinof.com/feedburner.xml",
-   "ultima": "2026-12-24T16:00:32Z"
+   "ultima": "2026-12-24T19:00:27Z"
   },
   "Rolling Stone": {
-   "n": 1,
+   "n": 2,
    "canal": "https://es.rollingstone.com/feed/",
-   "ultima": "2026-12-24T16:54:21Z"
+   "ultima": "2026-12-24T17:30:27Z"
   },
   "DW Español": {
-   "n": 4,
+   "n": 10,
    "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2026-12-24T16:38:36Z"
+   "ultima": "2026-12-24T23:18:10Z"
   }
  }
 }
