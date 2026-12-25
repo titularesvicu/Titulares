@@ -1,18 +1,18 @@
 {
- "actualizado": "2026-12-25T00:03:49Z",
+ "actualizado": "2026-12-25T14:21:21Z",
  "fuentes": {
   "El Tiempo": {
-   "n": 10,
+   "n": 3,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2026-12-24T23:17:35Z"
+   "ultima": "2026-12-25T06:53:11Z"
   },
   "El Espectador": {
    "n": 20,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2026-12-25T00:02:00Z"
+   "ultima": "2026-12-25T14:07:30Z"
   },
   "La Silla Vacía": {
-   "n": 10,
+   "n": 0,
    "canal": "https://www.lasillavacia.com/feed/",
    "ultima": "2026-12-24T05:02:00Z"
   },
@@ -20,17 +20,17 @@
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "n": 14,
+   "n": 5,
    "canal": "https://www.noticiascaracol.com/",
-   "ultima": "2026-12-24T23:13:47Z"
+   "ultima": "2026-12-25T13:23:11Z"
   },
   "Cambio": {
-   "n": 17,
+   "n": 4,
    "canal": "https://cambiocolombia.com/sitemap-news.xml",
-   "ultima": "2026-12-24T18:30:39Z"
+   "ultima": "2026-12-25T10:00:00Z"
   },
   "El Olfato": {
-   "n": 13,
+   "n": 0,
    "canal": "https://www.elolfato.com/",
    "ultima": "2026-12-24T19:46:56Z"
   },
@@ -82,32 +82,32 @@
   "Hipertextual": {
    "n": 2,
    "canal": "https://hipertextual.com/feed",
-   "ultima": "2026-12-24T11:00:00Z"
+   "ultima": "2026-12-25T13:00:39Z"
   },
   "Enter.co": {
-   "n": 12,
+   "n": 3,
    "canal": "https://www.enter.co/feed/",
-   "ultima": "2026-12-24T19:22:07Z"
+   "ultima": "2026-12-25T14:16:29Z"
   },
   "Xataka": {
-   "n": 21,
+   "n": 9,
    "canal": "https://www.xataka.com/feedburner.xml",
-   "ultima": "2026-12-24T19:00:27Z"
+   "ultima": "2026-12-25T14:00:27Z"
   },
   "Espinof": {
-   "n": 11,
+   "n": 4,
    "canal": "https://www.espinof.com/feedburner.xml",
-   "ultima": "2026-12-24T19:00:27Z"
+   "ultima": "2026-12-25T14:00:27Z"
   },
   "Rolling Stone": {
-   "n": 2,
+   "n": 0,
    "canal": "https://es.rollingstone.com/feed/",
    "ultima": "2026-12-24T17:30:27Z"
   },
   "DW Español": {
-   "n": 10,
+   "n": 1,
    "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2026-12-24T23:18:10Z"
+   "ultima": "2026-12-25T14:01:40Z"
   }
  }
 }
