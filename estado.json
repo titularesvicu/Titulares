@@ -1,38 +1,38 @@
 {
- "actualizado": "2026-12-27T23:59:53Z",
+ "actualizado": "2026-12-28T14:28:59Z",
  "fuentes": {
   "El Tiempo": {
-   "n": 10,
+   "n": 8,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2026-12-27T23:16:36Z"
+   "ultima": "2026-12-28T13:53:58Z"
   },
   "El Espectador": {
    "n": 20,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2026-12-27T23:54:44Z"
+   "ultima": "2026-12-28T14:15:33Z"
   },
   "La Silla Vacía": {
-   "n": 3,
+   "n": 2,
    "canal": "https://www.lasillavacia.com/feed/",
-   "ultima": "2026-12-27T14:00:00Z"
+   "ultima": "2026-12-28T13:13:40Z"
   },
   "El Diario": {
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "n": 13,
+   "n": 9,
    "canal": "https://www.noticiascaracol.com/",
-   "ultima": "2026-12-27T22:21:10Z"
+   "ultima": "2026-12-28T14:09:55Z"
   },
   "Cambio": {
-   "n": 13,
+   "n": 15,
    "canal": "https://cambiocolombia.com/sitemap-news.xml",
-   "ultima": "2026-12-27T19:18:24Z"
+   "ultima": "2026-12-28T14:18:32Z"
   },
   "El Olfato": {
    "n": 4,
    "canal": "https://www.elolfato.com/",
-   "ultima": "2026-12-27T12:00:39Z"
+   "ultima": "2026-12-28T14:07:52Z"
   },
   "Vorágine": {
    "n": 0,
@@ -80,24 +80,24 @@
    "ultima": null
   },
   "Hipertextual": {
-   "n": 0,
+   "n": 1,
    "canal": "https://hipertextual.com/feed",
-   "ultima": "2026-12-25T13:00:39Z"
+   "ultima": "2026-12-28T13:45:24Z"
   },
   "Enter.co": {
-   "n": 28,
+   "n": 12,
    "canal": "https://www.enter.co/feed/",
-   "ultima": "2026-12-27T23:34:49Z"
+   "ultima": "2026-12-28T14:08:48Z"
   },
   "Xataka": {
-   "n": 18,
+   "n": 17,
    "canal": "https://www.xataka.com/feedburner.xml",
-   "ultima": "2026-12-27T20:00:25Z"
+   "ultima": "2026-12-28T14:00:50Z"
   },
   "Espinof": {
-   "n": 3,
+   "n": 13,
    "canal": "https://www.espinof.com/feedburner.xml",
-   "ultima": "2026-12-27T14:50:07Z"
+   "ultima": "2026-12-28T14:10:47Z"
   },
   "Rolling Stone": {
    "n": 0,
@@ -107,7 +107,7 @@
   "DW Español": {
    "n": 4,
    "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2026-12-27T22:56:23Z"
+   "ultima": "2026-12-28T14:20:50Z"
   }
  }
 }
