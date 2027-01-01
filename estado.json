@@ -1,15 +1,15 @@
 {
- "actualizado": "2026-12-31T14:26:55Z",
+ "actualizado": "2027-01-01T00:01:58Z",
  "fuentes": {
   "El Tiempo": {
    "n": 10,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2026-12-31T14:04:03Z"
+   "ultima": "2026-12-31T23:39:43Z"
   },
   "El Espectador": {
-   "n": 20,
+   "n": 18,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2026-12-31T14:02:51Z"
+   "ultima": "2027-01-01T00:00:00Z"
   },
   "La Silla Vacía": {
    "n": 2,
@@ -20,19 +20,19 @@
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "n": 7,
+   "n": 14,
    "canal": "https://www.noticiascaracol.com/",
-   "ultima": "2026-12-31T13:54:35Z"
+   "ultima": "2026-12-31T22:46:06Z"
   },
   "Cambio": {
-   "n": 8,
+   "n": 14,
    "canal": "https://cambiocolombia.com/sitemap-news.xml",
-   "ultima": "2026-12-31T14:04:39Z"
+   "ultima": "2026-12-31T21:57:28Z"
   },
   "El Olfato": {
-   "n": 8,
+   "n": 13,
    "canal": "https://www.elolfato.com/",
-   "ultima": "2026-12-31T14:13:05Z"
+   "ultima": "2026-12-31T20:34:18Z"
   },
   "Vorágine": {
    "n": 0,
@@ -73,9 +73,9 @@
    "ultima": "2026-12-16T17:46:23Z"
   },
   "FayerWayer": {
-   "n": 0,
+   "n": 4,
    "canal": "https://www.fayerwayer.com/arc/outboundfeeds/rss/?outputType=xml",
-   "ultima": "2026-12-30T18:40:25Z"
+   "ultima": "2026-12-31T20:21:47Z"
   },
   "Hipertextual": {
    "n": 3,
@@ -83,29 +83,29 @@
    "ultima": "2026-12-31T11:00:00Z"
   },
   "Enter.co": {
-   "n": 11,
+   "n": 30,
    "canal": "https://www.enter.co/feed/",
-   "ultima": "2026-12-31T14:22:58Z"
+   "ultima": "2026-12-31T23:33:22Z"
   },
   "Xataka": {
-   "n": 14,
+   "n": 21,
    "canal": "https://www.xataka.com/feedburner.xml",
-   "ultima": "2026-12-31T14:00:48Z"
+   "ultima": "2026-12-31T19:00:49Z"
   },
   "Espinof": {
-   "n": 5,
+   "n": 12,
    "canal": "https://www.espinof.com/feedburner.xml",
-   "ultima": "2026-12-31T13:30:19Z"
+   "ultima": "2026-12-31T22:00:48Z"
   },
   "Rolling Stone": {
-   "n": 0,
+   "n": 1,
    "canal": "https://es.rollingstone.com/feed/",
-   "ultima": "2026-12-30T21:04:17Z"
+   "ultima": "2026-12-31T15:52:57Z"
   },
   "DW Español": {
-   "n": 2,
+   "n": 8,
    "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2026-12-31T13:48:43Z"
+   "ultima": "2026-12-31T22:30:17Z"
   }
  }
 }
