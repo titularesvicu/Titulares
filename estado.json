@@ -1,15 +1,15 @@
 {
- "actualizado": "2027-01-01T14:25:44Z",
+ "actualizado": "2027-01-02T00:01:48Z",
  "fuentes": {
   "El Tiempo": {
-   "n": 8,
+   "n": 10,
    "canal": "https://www.eltiempo.com/rss/colombia.xml",
-   "ultima": "2027-01-01T13:50:04Z"
+   "ultima": "2027-01-01T23:43:42Z"
   },
   "El Espectador": {
-   "n": 14,
+   "n": 19,
    "canal": "https://www.elespectador.com/arc/outboundfeeds/discover/?outputType=xml",
-   "ultima": "2027-01-01T14:08:58Z"
+   "ultima": "2027-01-01T23:00:00Z"
   },
   "La Silla Vacía": {
    "n": 0,
@@ -20,19 +20,19 @@
    "error": "Remote end closed connection without response"
   },
   "Noticias Caracol": {
-   "n": 6,
+   "n": 16,
    "canal": "https://www.noticiascaracol.com/",
-   "ultima": "2027-01-01T13:44:50Z"
+   "ultima": "2027-01-01T23:42:40Z"
   },
   "Cambio": {
-   "n": 5,
+   "n": 6,
    "canal": "https://cambiocolombia.com/sitemap-news.xml",
-   "ultima": "2027-01-01T10:00:00Z"
+   "ultima": "2027-01-01T11:00:00Z"
   },
   "El Olfato": {
-   "n": 4,
+   "n": 11,
    "canal": "https://www.elolfato.com/",
-   "ultima": "2027-01-01T12:24:34Z"
+   "ultima": "2027-01-01T23:24:29Z"
   },
   "Vorágine": {
    "n": 0,
@@ -83,19 +83,19 @@
    "ultima": "2027-01-01T09:00:00Z"
   },
   "Enter.co": {
-   "n": 10,
+   "n": 22,
    "canal": "https://www.enter.co/feed/",
-   "ultima": "2027-01-01T13:51:57Z"
+   "ultima": "2027-01-01T23:39:28Z"
   },
   "Xataka": {
-   "n": 7,
+   "n": 14,
    "canal": "https://www.xataka.com/feedburner.xml",
-   "ultima": "2027-01-01T14:00:55Z"
+   "ultima": "2027-01-01T20:00:47Z"
   },
   "Espinof": {
-   "n": 4,
+   "n": 8,
    "canal": "https://www.espinof.com/feedburner.xml",
-   "ultima": "2027-01-01T13:00:53Z"
+   "ultima": "2027-01-01T21:00:51Z"
   },
   "Rolling Stone": {
    "n": 0,
@@ -103,9 +103,9 @@
    "ultima": "2026-12-31T15:52:57Z"
   },
   "DW Español": {
-   "n": 2,
+   "n": 8,
    "canal": "https://www.youtube.com/feeds/videos.xml?playlist_id=UUSHT4Jg8h03dD0iN3Pb5L0PMA",
-   "ultima": "2027-01-01T12:23:03Z"
+   "ultima": "2027-01-01T23:33:39Z"
   }
  }
 }
